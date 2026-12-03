@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For Lola ♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f8f0e1;--paper:#fbf5e8;--wine:#6e1f35;--pink:#e9b5c2;--blush:#f6d9df;--ink:#4a2a30;
+--script:'Pinyon Script','Snell Roundhand',cursive;--hand:'Caveat','Bradley Hand',cursive}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--cream);color:var(--ink);font-family:var(--hand);font-size:22px;overflow:hidden}
+body{background:radial-gradient(ellipse at 50% 0,#fffaf0,var(--cream) 60%,#f1e4cc);-webkit-tap-highlight-color:transparent}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .25 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.page{position:fixed;inset:0;overflow-y:auto;display:flex;flex-direction:column;align-items:center;padding:56px 22px 40px;
+text-align:center;opacity:0;visibility:hidden;transform:translateY(18px) scale(.98);transition:opacity .8s ease,transform .8s ease,visibility 0s .8s}
+.page.active{opacity:1;visibility:visible;transform:none;transition:opacity .8s ease .15s,transform .8s ease .15s}
+.page>.in{margin:auto 0;display:flex;flex-direction:column;align-items:center;width:100%;max-width:520px;position:relative;z-index:1}
+h1,h2{font-family:var(--script);font-weight:400;color:var(--wine);line-height:1.15}
+h1{font-size:clamp(40px,11vw,66px)}h2{font-size:clamp(34px,9vw,52px)}
+p{line-height:1.35;margin:10px 0}
+.sub{font-size:clamp(22px,5.5vw,28px);max-width:30ch}
+svg{display:block;overflow:visible}
+.ribbon{position:fixed;top:0;left:0;width:100%;height:46px;z-index:5;pointer-events:none}
+button{font:700 24px var(--hand);color:var(--wine);background:var(--blush);border:2px solid var(--wine);border-radius:30px 26px 32px 24px;
+padding:8px 30px;cursor:pointer;box-shadow:3px 4px 0 var(--wine);transition:transform .2s,box-shadow .2s,background .2s}
+button:hover{background:var(--pink)}button:active{transform:translate(2px,3px);box-shadow:1px 1px 0 var(--wine)}
+button:focus-visible,summary:focus-visible{outline:3px dashed var(--wine);outline-offset:4px}
+button.solid{background:var(--wine);color:var(--cream);box-shadow:3px 4px 0 var(--pink)}
+.row{display:flex;gap:22px;margin-top:22px;flex-wrap:wrap;justify-content:center;align-items:center}
+.next{margin-top:26px;font-size:20px;padding:5px 22px}
+#no{transition:left .35s cubic-bezier(.3,1.6,.5,1),top .35s cubic-bezier(.3,1.6,.5,1),transform .2s;z-index:50}
+.tail{transform-box:fill-box;transform-origin:10% 90%;animation:tail 2.4s ease-in-out infinite}
+@keyframes tail{50%{transform:rotate(14deg)}}
+.cat{animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.hb{animation:beat 2.2s ease-in-out infinite;color:var(--pink);font-size:22px}
+@keyframes beat{50%{transform:scale(1.25)}}
+/* bouquet */
+.bl{transform-box:fill-box;transform-origin:50% 100%;transform:scale(0) rotate(-25deg)}
+.active .bl{animation:bloom 2.2s cubic-bezier(.2,.9,.3,1.15) forwards;animation-delay:calc(.5s + var(--d))}
+@keyframes bloom{60%{transform:scale(.7) rotate(4deg)}to{transform:scale(1) rotate(0)}}
+.petals{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.petal{position:absolute;top:-30px;width:14px;height:22px;background:linear-gradient(#fff,var(--pink));border-radius:0 100% 0 100%;
+opacity:.85;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(var(--x),110vh) rotate(540deg)}}
+/* envelope */
+#env{position:relative;width:min(280px,76vw);height:min(190px,52vw);margin-top:22px;cursor:pointer;background:none;border:0;box-shadow:none;padding:0;
+filter:drop-shadow(3px 5px 0 rgba(110,31,53,.25));animation:bob 3s ease-in-out infinite}
+#env .b{position:absolute;inset:0;background:var(--blush);border:2px solid var(--wine);border-radius:6px}
+#env .f{position:absolute;left:0;right:0;top:0;height:60%;background:var(--pink);border:2px solid var(--wine);transform-origin:top;transition:transform .9s .1s;
+clip-path:polygon(0 0,100% 0,50% 100%);z-index:3}
+#env .l{position:absolute;left:10%;right:10%;top:8%;bottom:8%;background:var(--paper);transition:transform .9s .8s;z-index:1}
+#env .s{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);z-index:4;width:44px;height:44px;border-radius:50%;background:var(--wine);color:var(--cream);
+display:grid;place-items:center;font-size:24px;transition:opacity .4s}
+#env .t{position:absolute;bottom:10px;left:0;right:0;font:700 22px var(--hand);color:var(--wine);z-index:2}
+#env.open{animation:none}#env.open .f{transform:rotateX(180deg);z-index:0}#env.open .l{transform:translateY(-55px)}#env.open .s{opacity:0}
+/* letter */
+.letter{background:var(--paper);padding:34px 28px 28px;width:100%;text-align:left;position:relative;
+box-shadow:0 0 0 1px #e3d3b3,0 10px 30px rgba(110,31,53,.18),inset 0 0 50px rgba(190,150,90,.2);transform:rotate(-.8deg);
+background-image:repeating-linear-gradient(transparent 0 33px,rgba(110,31,53,.12) 33px 34px)}
+.active .letter{animation:unfold 1.2s cubic-bezier(.2,.8,.3,1) both .3s}
+@keyframes unfold{from{opacity:0;transform:translateY(60px) scaleY(.2) rotate(-3deg)}}
+.letter .hi{font:34px var(--script);color:var(--wine)}
+#body{min-height:170px;font-size:25px;line-height:34px;white-space:pre-wrap;outline:none;margin:8px 0}
+#body[contenteditable=true]{background:rgba(233,181,194,.2);border-radius:6px;padding:0 6px}
+.sign{font:34px var(--script);color:var(--wine);text-align:right}
+.letter .corner{position:absolute;right:-18px;top:-22px;transform:rotate(18deg)}
+.hint{font-size:16px;opacity:.6}
+/* player */
+.player{position:relative;background:var(--paper);border:2px solid var(--wine);border-radius:28px;padding:30px 24px 22px;width:100%;box-shadow:5px 6px 0 var(--pink)}
+.disc{width:140px;height:140px;margin:-76px auto 8px;border-radius:50%;background:radial-gradient(circle,var(--cream) 0 14%,var(--wine) 15% 100%);
+border:3px solid var(--wine);display:grid;place-items:center;box-shadow:0 0 0 6px var(--blush)}
+.disc.spin svg{animation:spin 6s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+input[type=range]{width:100%;accent-color:var(--wine);margin:14px 0 6px}
+.file{display:inline-block;font-size:18px;text-decoration:underline dotted;cursor:pointer;color:var(--wine)}
+.file input{display:none}
+.ctl button{width:58px;height:58px;padding:0;border-radius:50%;font-size:22px}
+/* hug */
+.cats{position:relative;width:min(330px,88vw);height:190px}
+.cats .a,.cats .b{position:absolute;bottom:0;width:62%;transition:transform 1s cubic-bezier(.3,1.4,.5,1)}
+.cats .a{left:0;transform:rotate(-4deg)}.cats .b{right:0;transform:scaleX(-1) rotate(-4deg)}
+.cats.hug .a{transform:translateX(16%) rotate(10deg) scale(1.05)}.cats.hug .b{transform:translateX(-16%) scaleX(-1) rotate(10deg) scale(1.05)}
+.cats.hug{animation:squish 1s 1s 2}@keyframes squish{50%{transform:scale(1.06,.96)}}
+.fly{position:fixed;bottom:25%;font-size:28px;color:var(--wine);pointer-events:none;z-index:60;animation:up 2.4s ease-out forwards}
+@keyframes up{to{transform:translate(var(--x),-60vh) scale(1.4);opacity:0}}
+#mute{position:fixed;right:14px;bottom:14px;width:46px;height:46px;padding:0;border-radius:50%;font-size:20px;z-index:70}
+.corner-l{position:absolute;opacity:.9;z-index:0}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+
+<!-- ====== SVG DRAWINGS (reused everywhere) ====== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+ <!-- Lily: set the petal colour with style="--p:#fff" -->
+ <symbol id="lily" viewBox="-52 -52 104 104" overflow="visible">
+  <g fill="var(--p,#fff)" stroke="#c98fa0" stroke-width="1.2" stroke-linejoin="round">
+   <path id="pt" d="M0 0C-15-12-14-36 0-50 14-36 15-12 0 0Z" transform="rotate(60)"/>
+   <use href="#pt" transform="rotate(120)"/><use href="#pt" transform="rotate(240)"/>
+   <path d="M0 0C-15-12-14-36 0-50 14-36 15-12 0 0Z"/>
+   <path d="M0 0C-15-12-14-36 0-50 14-36 15-12 0 0Z" transform="rotate(120)"/>
+   <path d="M0 0C-15-12-14-36 0-50 14-36 15-12 0 0Z" transform="rotate(240)"/>
+  </g>
+  <g stroke="#e49bb0" stroke-width="1.6" stroke-linecap="round" opacity=".8"><path d="M0-6V-32"/><path d="M0-6V-32" transform="rotate(120)"/><path d="M0-6V-32" transform="rotate(240)"/></g>
+  <g stroke="#8a4a3a" stroke-width="1.3" stroke-linecap="round"><path d="M0 0L-9-22M0 0L-3-26M0 0L5-25M0 0L11-20"/></g>
+  <g fill="#c8882e"><circle cx="-9" cy="-22" r="2.6"/><circle cx="-3" cy="-26" r="2.6"/><circle cx="5" cy="-25" r="2.6"/><circle cx="11" cy="-20" r="2.6"/></g>
+ </symbol>
+ <symbol id="cat" viewBox="0 0 120 120" overflow="visible">
+  <path class="tail" d="M88 104C116 104 116 72 102 66" fill="none" stroke="#6e1f35" stroke-width="12" stroke-linecap="round"/>
+  <path class="tail" d="M88 104C116 104 116 72 102 66" fill="none" stroke="#f3e2cf" stroke-width="8" stroke-linecap="round"/>
+  <g fill="#f3e2cf" stroke="#6e1f35" stroke-width="2.6" stroke-linejoin="round">
+   <ellipse cx="60" cy="90" rx="30" ry="26"/>
+   <path d="M36 40L38 14 58 29ZM84 40L82 14 62 29Z"/><circle cx="60" cy="54" r="27"/>
+   <ellipse cx="46" cy="112" rx="10" ry="6"/><ellipse cx="74" cy="112" rx="10" ry="6"/>
+  </g>
+  <path d="M42 33L43 22 52 30ZM78 33L77 22 68 30Z" fill="#e9b5c2"/>
+  <g fill="none" stroke="#6e1f35" stroke-width="2.6" stroke-linecap="round">
+   <path d="M44 54q5-6 10 0M66 54q5-6 10 0"/><path d="M56 66q4 4 4 0 0 4 4 0"/>
+   <path d="M30 60l-14-3M30 66l-14 4M90 60l14-3M90 66l14 4" stroke-width="1.6"/></g>
+  <path d="M57 61h6l-3 4Z" fill="#d98a9c"/>
+  <circle cx="40" cy="64" r="5" fill="#e9b5c2" opacity=".7"/><circle cx="80" cy="64" r="5" fill="#e9b5c2" opacity=".7"/>
+  <path d="M60 78C52 70 44 78 60 90 76 78 68 70 60 78Z" fill="#e9b5c2" stroke="#6e1f35" stroke-width="1.6" transform="translate(0 4) scale(.9) translate(6 4)"/>
+ </symbol>
+</defs>
+</svg>
+
+<!-- hand-tied ribbon along the top -->
+<svg class="ribbon" viewBox="0 0 400 46" preserveAspectRatio="none" aria-hidden="true">
+ <path d="M-5 14Q50 30 100 14T200 14 300 14 405 14" fill="none" stroke="#6e1f35" stroke-width="7"/>
+ <path d="M-5 14Q50 30 100 14T200 14 300 14 405 14" fill="none" stroke="#e9b5c2" stroke-width="1.5" stroke-dasharray="6 6"/>
+</svg>
+
+<!-- ===== PAGE 1 ===== -->
+<section class="page active" id="p1"><div class="in">
+ <svg class="cat" width="170" height="170" viewBox="0 0 120 120"><use href="#cat"/></svg>
+ <h1 data-k="title" style="margin-top:6px"></h1>
+ <p class="sub" data-k="intro"></p>
+ <div class="row" id="btns">
+  <button class="solid" id="yes" data-k="yes"></button>
+  <button id="no" data-k="no"></button>
+ </div>
+ <svg class="corner-l" style="left:-6px;bottom:-4px" width="120" height="120" viewBox="-52 -52 104 104"><use href="#lily" style="--p:#fff"/></svg>
+ <svg class="corner-l" style="right:0;bottom:30px" width="90" height="90" viewBox="-52 -52 104 104"><use href="#lily" style="--p:#f4bfcc" transform="rotate(20)"/></svg>
+</div></section>
+
+<!-- ===== PAGE 2 ===== -->
+<section class="page" id="p2"><div class="petals"></div><div class="in">
+ <h2 data-k="p2title"></h2>
+ <svg width="260" height="270" viewBox="0 0 260 280" aria-label="A bouquet of white and pink lilies">
+  <g stroke="#6f8a5a" stroke-width="5" stroke-linecap="round" fill="none">
+   <path d="M130 250C128 190 70 140 62 100"/><path d="M130 250C130 180 130 130 130 70"/><path d="M130 250C132 190 190 140 200 100"/>
+   <path d="M130 250C120 200 100 150 100 120"/><path d="M130 250C140 200 160 150 162 118"/></g>
+  <path d="M96 180Q60 160 50 140Q90 150 105 175Z M164 180Q200 160 212 140Q172 150 156 175Z" fill="#8aa476"/>
+  <g transform="translate(62 96)"><g class="bl" style="--d:0s"><use href="#lily" width="86" height="86" x="-43" y="-43" style="--p:#fff"/></g></g>
+  <g transform="translate(200 96)"><g class="bl" style="--d:.4s"><use href="#lily" width="86" height="86" x="-43" y="-43" style="--p:#f4bfcc"/></g></g>
+  <g transform="translate(130 64)"><g class="bl" style="--d:.8s"><use href="#lily" width="104" height="104" x="-52" y="-52" style="--p:#fff"/></g></g>
+  <g transform="translate(100 120)"><g class="bl" style="--d:1.2s"><use href="#lily" width="76" height="76" x="-38" y="-38" style="--p:#f4bfcc"/></g></g>
+  <g transform="translate(162 118)"><g class="bl" style="--d:1.6s"><use href="#lily" width="76" height="76" x="-38" y="-38" style="--p:#fff"/></g></g>
+  <path d="M40 160L130 266 220 160 190 150 130 175 70 150Z" fill="#f1e1cc" stroke="#6e1f35" stroke-width="2"/>
+  <path d="M60 175L130 268 200 175 130 200Z" fill="#e9b5c2" stroke="#6e1f35" stroke-width="2"/>
+  <path d="M130 200c-26-30-42-4-18 8zM130 200c26-30 42-4 18 8z" fill="#6e1f35"/>
+  <path d="M122 206L104 244M138 206L156 244" stroke="#6e1f35" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="130" cy="203" r="8" fill="#8a2a45"/>
+ </svg>
+ <p class="sub" data-k="p2msg"></p>
+ <button id="env" aria-label="Open the envelope"><span class="b"></span><span class="l"></span><span class="f"></span><span class="s">♡</span><span class="t" data-k="envText"></span></button>
+</div></section>
+
+<!-- ===== PAGE 3 ===== -->
+<section class="page" id="p3"><div class="in">
+ <div class="letter">
+  <svg class="corner" width="80" height="80" viewBox="-52 -52 104 104"><use href="#lily" style="--p:#fff"/></svg>
+  <div class="hi" data-k="greeting"></div>
+  <div id="body"></div>
+  <div class="sign" data-k="signoff"></div>
+ </div>
+ <p class="hint" id="edithint" hidden>Edit mode: click the letter and type. It saves in this browser. Remove “?edit” from the link before you send it.</p>
+ <button class="next" data-go="4">Keep going ♡</button>
+</div></section>
+
+<!-- ===== PAGE 4 ===== -->
+<section class="page" id="p4"><div class="in">
+ <h2 data-k="p4title" style="margin-bottom:84px"></h2>
+ <div class="player">
+  <div class="disc" id="disc"><svg width="110" height="110" viewBox="-52 -52 104 104"><use href="#lily" style="--p:#fff"/></svg></div>
+  <p class="sub" data-k="p4msg" style="margin-top:0"></p>
+  <input type="range" id="bar" min="0" max="100" value="0" aria-label="Progress">
+  <div class="row ctl" style="margin-top:6px">
+   <button id="play" aria-label="Play">▶</button><button id="pause" aria-label="Pause">❚❚</button><button id="again" aria-label="Replay">↺</button>
+  </div>
+  <p style="margin-top:14px"><span class="hb">♡</span> <label class="file"><span id="fname">Add her voice recording</span><input type="file" id="file" accept="audio/*"></label> <span class="hb">♡</span></p>
+ </div>
+ <button class="next" data-go="5">One last thing ♡</button>
+</div></section>
+
+<!-- ===== PAGE 5 ===== -->
+<section class="page" id="p5"><div class="petals"></div><div class="in">
+ <div class="cats" id="cats">
+  <svg class="a" viewBox="0 0 120 120"><use href="#cat"/></svg>
+  <svg class="b" viewBox="0 0 120 120"><use href="#cat"/></svg>
+  <svg style="position:absolute;left:-14px;top:30px" width="64" height="64" viewBox="-52 -52 104 104"><use href="#lily" style="--p:#f4bfcc" transform="rotate(10)"/></svg>
+  <svg style="position:absolute;right:-14px;top:20px" width="70" height="70" viewBox="-52 -52 104 104"><use href="#lily" style="--p:#fff" transform="rotate(-15)"/></svg>
+ </div>
+ <h2 data-k="p5msg" style="margin-top:20px"></h2>
+ <div class="row"><button class="solid" id="hug" data-k="hugBtn"></button></div>
+ <p class="sub" id="hugnote" style="min-height:1.4em;margin-top:18px"></p>
+ <button class="next" data-go="1">Start over</button>
+</div></section>
+
+<button id="mute" aria-label="Mute music" hidden>♪</button>
+<audio id="bg" loop preload="none"></audio>
+<audio id="voice" preload="auto"></audio>
+
+<script>
+/* ============ EDIT EVERYTHING HERE ============ */
+const C = {
+  title:  "HI, MY KATKOUTI! ♡",
+  intro:  "I made something special just for you. Wanna see it?",
+  yes: "YES", no: "NO",
+  noLines: ["NO", "nope 🐾", "too slow!", "catch me ♡", "are you sure?", "try YES :)"],
+  p2title: "Flowers for my favorite girl.",
+  p2msg:   "If I could, I'd bring you these flowers in person. Until then, these are for you.",
+  envText: "I have something to tell you...",
+  greeting: "My dearest Lola,",
+  apology:  "My dearest Lola,\n\nI'm sorry for the times I made you upset and for the moments when I didn't know how to express my feelings properly.\n\nSometimes I overthink, sometimes I get a little jealous, and sometimes I let my emotions get the best of me. But that doesn't excuse my actions, and I want to do better.\n\nI hope you know how much I appreciate your presence in my life. Your little stories, your random messages, your laugh, and especially your beautiful voice. Even the smallest things you do can make my day better without you realizing it.\n\nI wish I could give you these lilies in person and see your reaction, but until that day comes, these little digital flowers will have to do.\n\nI made this because you deserve something sweet, something that reminds you how special you are to me.\n\nI can't promise to be perfect, but I can promise to learn from my mistakes and be more understanding.\n\nI hope this little surprise puts a smile on that pretty face of yours.\n\nWith love,\nYour Mero. ♡\n\nP.S. Your singing will always be my favorite melody.",
+  signoff:  "With love, Mero ♡",
+  p4title:  "A little surprise",
+  p4msg:    "My favorite voice, my favorite melody.",
+  voiceFile: "wooow.MP3",              // e.g. "assets/lola.mp3"  (put the file in an assets/ folder)
+  bgMusic:   "BB.MP3",              // e.g. "assets/music.mp3" (leave empty for no background music)
+  p5msg:    "I hope I made you smile, even just a little.",
+  hugBtn:   "RWA7I TCHO N7ADNK",
+  hugNote:  "Hug received, I hope. ♡"
+};
+/* ============================================== */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+$$('[data-k]').forEach(e=>e.textContent=C[e.dataset.k]);
+const bg=$('#bg'), voice=$('#voice'), mute=$('#mute');
+
+/* page transitions */
+function go(n){ $$('.page').forEach(p=>p.classList.toggle('active',p.id==='p'+n)); $('#p'+n).scrollTop=0;
+  if(n==2){$('#env').classList.remove('open')} if(n==5){$('#cats').classList.remove('hug');$('#hugnote').textContent=''} }
+$$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+
+/* page 1: the NO button runs away */
+const no=$('#no'), yes=$('#yes'); let tries=0;
+function flee(e){ e&&e.preventDefault(); tries++;
+  no.style.position='fixed'; no.textContent=C.noLines[tries%C.noLines.length];
+  const x=10+Math.random()*(innerWidth-no.offsetWidth-20), y=60+Math.random()*(innerHeight-no.offsetHeight-90);
+  no.style.left=x+'px'; no.style.top=y+'px';
+  yes.style.transform='scale('+Math.min(1+tries*.08,1.5)+')'; }
+['pointerenter','touchstart','click','focus'].forEach(ev=>no.addEventListener(ev,flee,{passive:false}));
+yes.onclick=()=>{ if(C.bgMusic){ bg.src=C.bgMusic; bg.volume=.3; bg.play().catch(()=>{}); mute.hidden=false; } go(2); };
+mute.onclick=()=>{ bg.muted=!bg.muted; mute.textContent=bg.muted?'✕':'♪'; mute.style.opacity=bg.muted?.55:1; };
+
+/* floating petals */
+$$('.petals').forEach(box=>{ for(let i=0;i<14;i++){ const p=document.createElement('i'); p.className='petal';
+  p.style.cssText=`left:${Math.random()*100}%;--x:${(Math.random()-.5)*160}px;animation-duration:${9+Math.random()*8}s;animation-delay:${-Math.random()*14}s;`+
+  (i%2?'background:linear-gradient(#fff,#f4bfcc)':''); box.appendChild(p); } });
+
+/* envelope -> letter */
+$('#env').onclick=e=>{ const env=e.currentTarget; if(env.classList.contains('open'))return; env.classList.add('open'); setTimeout(()=>go(3),2000); };
+
+/* letter (editable with ?edit) */
+const body=$('#body'), editing=/[?&]edit/.test(location.search);
+body.textContent=(editing&&localStorage.getItem('lolaLetter'))||C.apology;
+if(editing){ body.contentEditable=true; $('#edithint').hidden=false; body.oninput=()=>localStorage.setItem('lolaLetter',body.innerText); }
+
+/* voice player */
+const disc=$('#disc'), bar=$('#bar');
+if(C.voiceFile){ voice.src=C.voiceFile; $('#fname').textContent='Change recording'; }
+$('#file').onchange=e=>{ const f=e.target.files[0]; if(!f)return; voice.src=URL.createObjectURL(f); $('#fname').textContent=f.name; };
+const duck=on=>{ if(!bg.muted) bg.volume=on?.08:.3 };
+$('#play').onclick=()=>{ if(!voice.src){$('#fname').click();return} voice.play(); };
+$('#pause').onclick=()=>voice.pause();
+$('#again').onclick=()=>{ if(!voice.src)return; voice.currentTime=0; voice.play(); };
+voice.onplay=()=>{disc.classList.add('spin');duck(1)};
+voice.onpause=voice.onended=()=>{disc.classList.remove('spin');duck(0)};
+voice.ontimeupdate=()=>{ bar.value=voice.duration?voice.currentTime/voice.duration*100:0 };
+bar.oninput=()=>{ if(voice.duration) voice.currentTime=bar.value/100*voice.duration };
+new MutationObserver(()=>{ if(!$('#p4').classList.contains('active')) voice.pause(); }).observe($('#p4'),{attributes:true});
+
+/* hug */
+$('#hug').onclick=()=>{ const cats=$('#cats'); cats.classList.remove('hug'); void cats.offsetWidth; cats.classList.add('hug');
+  $('#hugnote').textContent=C.hugNote;
+  for(let i=0;i<16;i++) setTimeout(()=>{ const h=document.createElement('span'); h.className='fly';
+    h.textContent=['♡','♥','❀'][i%3]; h.style.left=(20+Math.random()*60)+'%'; h.style.setProperty('--x',(Math.random()-.5)*120+'px');
+    h.style.color=i%2?'#e08aa0':'#6e1f35'; document.body.appendChild(h); setTimeout(()=>h.remove(),2500); },i*120); };
+</script>
+</body>
+</html>
